@@ -67,7 +67,7 @@ main{grid-template-columns:minmax(0,1fr);align-content:start}
 <button class="link" id="v1">Volver</button>
 </section>
 <section id="fin" hidden>
-<h2 id="tf" tabindex="-1"></h2>
+<h2 id="tf" tabindex="-1">Último paso: envíale tu respuesta a Leo</h2>
 <p class="msg" id="msg"></p>
 <p class="guia" id="gw"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v19M5 14l8 8 8-8" fill="none" stroke="#ffd166" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>Toca aquí para enviarla</p>
 <a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Enviar por WhatsApp</a>
@@ -234,8 +234,6 @@ main{grid-template-columns:minmax(0,1fr);align-content:start}
 <script>{
 // Para que la respuesta llegue directo: número con código de país, solo dígitos. Vacío = ella elige el chat.
 const NUMERO='';
-// Puente que le avisa a Leo cuando ella toca una opción.
-const AVISO='https://tcgznitanvakdwtudphj.supabase.co/functions/v1/ceviche-aviso';
 const $=i=>document.getElementById(i);
 const R={
  si:{t:'¡Qué bueno, nos vemos el martes 19!',s:'¿Qué ceviche me recomiendas?',o:['El clásico de pescado','Uno mixto','Sorpréndeme'],
@@ -245,15 +243,8 @@ const R={
 let texto='',modo='si';
 const ver=(id,foco)=>{for(const s of['inicio','elige','fin'])$(s).hidden=s!==id;scrollTo(0,0);if(foco)$(foco).focus({preventScroll:true})};
 const AYUDA=NUMERO?'Se abre el chat de Leo con el mensaje ya escrito. Solo dale enviar.':'Se abre WhatsApp con el mensaje ya escrito. Elige el chat de Leo y dale enviar.';
-const estado=e=>{$('tf').textContent={va:'Enviando tu respuesta…',ok:'¡Listo! Tu respuesta ya fue enviada a Leo',mal:'Último paso: envíale tu respuesta a Leo'}[e];
- $('gw').hidden=e!=='mal';$('wa').hidden=e==='va';$('ayuda').hidden=e==='va';
- $('wa').textContent=e==='ok'?'Escribirle también por WhatsApp':'Enviar por WhatsApp';
- $('ayuda').textContent=e==='ok'?'Ya no tienes que hacer nada más. Lo de WhatsApp es solo si quieres.':AYUDA};
-let turno=0;
-const avisa=async i=>{const n=++turno;estado('va');let ok=false;
- try{const x=await fetch(AVISO,{method:'POST',body:JSON.stringify({r:modo,i}),signal:AbortSignal.timeout?.(9000)});ok=x.ok}catch{}
- if(n===turno)estado(ok?'ok':'mal')};
-const fin=i=>{texto=R[modo].m[i];$('msg').textContent=texto;$('wa').href='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(texto);$('cop').textContent='Copiar mensaje';avisa(i);ver('fin','tf')};
+$('ayuda').textContent=AYUDA;
+const fin=i=>{texto=R[modo].m[i];$('msg').textContent=texto;$('wa').href='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(texto);$('cop').textContent='Copiar mensaje';ver('fin','tf')};
 const abre=k=>{modo=k;const r=R[k];$('tit').textContent=r.t;$('sub').textContent=r.s;$('ops').replaceChildren(...r.o.map((x,i)=>{const b=document.createElement('button');b.textContent=x;b.className='main';b.onclick=()=>fin(i);return b}));$('ll').hidden=k!=='si';$('m').classList.toggle('si',k==='si');ver('elige','tit')};
 $('bsi').onclick=()=>abre('si');$('bno').onclick=()=>abre('no');
 $('v1').onclick=$('v2').onclick=()=>{$('ll').hidden=true;$('m').classList.remove('si');ver('inicio','bsi')};
