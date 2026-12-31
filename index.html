@@ -21,7 +21,7 @@ p{margin:0;max-width:44ch}
 <style>
 main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;overflow:hidden;position:relative}
 .mar{position:absolute;inset:0;width:100%;height:100%}
-.plato{position:relative;width:118%;max-width:none;display:block;justify-self:start;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.plato{position:relative;width:min(92%,86vh);display:block;justify-self:center;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .si .plato{transform:rotate(24deg)}
 .txt{position:relative;z-index:1;padding:32px 24px 32px max(6vw,20px);display:grid;gap:20px;max-width:640px;justify-self:end;width:100%}
 .txt section{display:grid;gap:18px}
@@ -44,8 +44,8 @@ button:hover{background:#ffffff1f}
 @media (prefers-reduced-motion:reduce){.lluvia{display:none}}
 @media(max-width:640px){
 main{grid-template-columns:minmax(0,1fr);align-content:start}
-.plato{grid-row:1;width:112%;margin:-30% 0 0 -6%}
-.txt{padding:22px 20px 32px;gap:16px;justify-self:start}
+.plato{grid-row:1;width:min(74vw,36vh);margin:22px auto 0;justify-self:center}
+.txt{padding:18px 24px 28px;gap:16px;justify-self:center}
 }
 </style>
 <main id="m">
