@@ -234,8 +234,8 @@ main{grid-template-columns:minmax(0,1fr);align-content:start}
 <script>{
 // Para que la respuesta llegue directo: número con código de país, solo dígitos. Vacío = ella elige el chat.
 const NUMERO='';
-// Tema de ntfy donde llega la respuesta cuando ella toca una opción.
-const TEMA='ceviche-dec2b4882658';
+// Puente que le avisa a Leo cuando ella toca una opción.
+const AVISO='https://tcgznitanvakdwtudphj.supabase.co/functions/v1/ceviche-aviso';
 const $=i=>document.getElementById(i);
 const R={
  si:{t:'¡Qué bueno, nos vemos el martes 19!',s:'¿Qué ceviche me recomiendas?',o:['El clásico de pescado','Uno mixto','Sorpréndeme'],
@@ -250,10 +250,10 @@ const estado=e=>{$('tf').textContent={va:'Enviando tu respuesta…',ok:'¡Listo!
  $('wa').textContent=e==='ok'?'Escribirle también por WhatsApp':'Enviar por WhatsApp';
  $('ayuda').textContent=e==='ok'?'Ya no tienes que hacer nada más. Lo de WhatsApp es solo si quieres.':AYUDA};
 let turno=0;
-const avisa=async()=>{const n=++turno;estado('va');let ok=false;
- try{const x=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TEMA,title:modo==='si'?'¡Rosalía dijo que sí!':'Rosalía no puede el 19',message:texto,tags:[modo==='si'?'tada':'calendar'],priority:modo==='si'?5:4}),signal:AbortSignal.timeout?.(8000)});ok=x.ok}catch{}
+const avisa=async i=>{const n=++turno;estado('va');let ok=false;
+ try{const x=await fetch(AVISO,{method:'POST',body:JSON.stringify({r:modo,i}),signal:AbortSignal.timeout?.(9000)});ok=x.ok}catch{}
  if(n===turno)estado(ok?'ok':'mal')};
-const fin=i=>{texto=R[modo].m[i];$('msg').textContent=texto;$('wa').href='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(texto);$('cop').textContent='Copiar mensaje';avisa();ver('fin','tf')};
+const fin=i=>{texto=R[modo].m[i];$('msg').textContent=texto;$('wa').href='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(texto);$('cop').textContent='Copiar mensaje';avisa(i);ver('fin','tf')};
 const abre=k=>{modo=k;const r=R[k];$('tit').textContent=r.t;$('sub').textContent=r.s;$('ops').replaceChildren(...r.o.map((x,i)=>{const b=document.createElement('button');b.textContent=x;b.className='main';b.onclick=()=>fin(i);return b}));$('ll').hidden=k!=='si';$('m').classList.toggle('si',k==='si');ver('elige','tit')};
 $('bsi').onclick=()=>abre('si');$('bno').onclick=()=>abre('no');
 $('v1').onclick=$('v2').onclick=()=>{$('ll').hidden=true;$('m').classList.remove('si');ver('inicio','bsi')};
